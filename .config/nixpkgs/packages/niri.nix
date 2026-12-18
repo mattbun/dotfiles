@@ -336,9 +336,18 @@
 
           # Example volume keys mappings for PipeWire & WirePlumber.
           # The allow-when-locked=true property makes them work even when the session is locked.
-          "XF86AudioRaiseVolume" = { _props.allow-when-locked = true; spawn = [ "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1+" ]; };
-          "XF86AudioLowerVolume" = { _props.allow-when-locked = true; spawn = [ "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1-" ]; };
-          "XF86AudioMute" = { _props.allow-when-locked = true; spawn = [ "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle" ]; };
+          "XF86AudioRaiseVolume" = {
+            _props.allow-when-locked = true;
+            spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ && wpctl set-mute @DEFAULT_AUDIO_SINK@ 0";
+          };
+          "XF86AudioLowerVolume" = {
+            _props.allow-when-locked = true;
+            spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1- && wpctl set-mute @DEFAULT_AUDIO_SINK@ 0";
+          };
+          "XF86AudioMute" = {
+            _props.allow-when-locked = true;
+            spawn = [ "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle" ];
+          };
           "XF86AudioMicMute" = { _props.allow-when-locked = true; spawn = [ "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle" ]; };
 
           "XF86MonBrightnessUp" = { _props.allow-when-locked = true; spawn = [ "brightnessctl" "set" "-c" "backlight" "5%+" ]; };
