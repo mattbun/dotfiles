@@ -4,11 +4,6 @@
       type = lib.types.str;
       default = "${config.home.homeDirectory}/src";
     };
-
-    bun.paths.scratch = lib.mkOption {
-      type = lib.types.str;
-      default = "${config.bun.paths.repos}/scratch";
-    };
   };
 
   config = {
@@ -58,8 +53,14 @@
         z.lua --add "''${clone_path}"
       '';
 
-      git-scratch = /* bash */''
-        repo_path="${config.bun.paths.scratch}/$1"
+      git-new = /* bash */ ''
+        # Check that an argument was provided
+        if [[ $# -ne 1 ]]; then
+          echo "Usage: $0 <user/repo>"
+          exit 1
+        fi
+
+        repo_path="${config.bun.paths.repos}/$1"
         mkdir -p "''${repo_path}"
         git init "''${repo_path}"
 

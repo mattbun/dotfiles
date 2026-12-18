@@ -69,7 +69,7 @@
     # beep = "echo 'boop'";
   };
 
-  # Where to clone/create repos when using `git grab` and `git scratch` scripts.
+  # Where to clone/create repos when using `git grab` and `git new` scripts.
   bun.paths.repos = "${config.home.homeDirectory}/src"; # TODO
 
   # These will be added to the PATH environment variable
