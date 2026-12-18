@@ -194,8 +194,7 @@
           "Mod+Shift+B".expel-window-from-column = { }; # TODO is this a good place for this?
           "Mod+C".center-column = { };
           "Mod+Shift+E".quit = { };
-          "Mod+F".maximize-column = { };
-          "Mod+Shift+F".fullscreen-window = { };
+          "Mod+F".fullscreen-window = { };
           "Mod+M".switch-preset-column-width = { };
           "Mod+Shift+M".reset-window-height = { };
           "Mod+N".focus-workspace = 99; # focus the bottom-most (empty) workspace
