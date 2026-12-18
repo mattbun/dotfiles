@@ -188,6 +188,7 @@
           "Mod+Equal".set-column-width = "+10%";
           "Mod+Shift+Equal".set-window-height = "+10%";
           "Mod+Apostrophe" = { spawn = [ "${pkgs.rofi}/bin/rofi" "-show" "ssh" ]; }; # Next to return
+          "Mod+Semicolon" = { spawn = [ "${cfg.browser}" ]; };
 
           "Mod+B".consume-window-into-column = { }; # TODO is this a good place for this?
           "Mod+Shift+B".expel-window-from-column = { }; # TODO is this a good place for this?
