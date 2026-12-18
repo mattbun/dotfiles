@@ -38,6 +38,7 @@
     ./starship.nix
     ./stylua.nix
     ./sway.nix
+    ./swaybg.nix
     ./tealdeer.nix
     ./tmux.nix
     ./vicinae.nix

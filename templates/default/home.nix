@@ -50,6 +50,10 @@
     windowManager.sway.enable = false;
   };
 
+  # Niri uses swaybg to display a wallpaper.
+  # services.swaybg.image = ./wallpaper.png; # Display an image
+  # services.swaybg.enable = false; # Or disable it and use a different wallpaper tool
+
   home = {
     # Packages to install globally
     packages = with pkgs; [ ];

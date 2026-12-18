@@ -7,18 +7,6 @@
       default = 15 * 60;
     };
 
-    background = lib.mkOption {
-      type = lib.types.str;
-      description = "A path to a file to an image to use as background or a color in '#RRGGBB' format";
-      default = builtins.fetchurl "https://raw.githubusercontent.com/DenverCoder1/minimalistic-wallpaper-collection/main/images/voyager-bequem-almost-spring-prev-2.jpg";
-    };
-
-    backgroundMode = lib.mkOption {
-      type = lib.types.str;
-      description = "Scaling mode for the background if using an image, either 'stretch', 'fill', 'fit', 'center', or 'tile'";
-      default = "fill";
-    };
-
     browser = lib.mkOption {
       type = lib.types.str;
       description = "Default terminal";
@@ -91,6 +79,7 @@
 
       services = {
         mako.enable = true;
+        swaybg.enable = lib.mkDefault true;
 
         swayidle = {
           enable = true;
@@ -161,10 +150,6 @@
 
         # top-level nodes
         _children = [
-          {
-            spawn-at-startup._args = [ "${pkgs.swaybg}/bin/swaybg" "-i" "${cfg.background}" "-m" "${cfg.backgroundMode}" ];
-          }
-
           # Make wallpaper and waybar stationary, rather than moving with workspaces.
           {
             layer-rule._children = [{
