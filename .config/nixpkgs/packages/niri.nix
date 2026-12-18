@@ -357,6 +357,7 @@
           "Mod+Ctrl+Print".screenshot-window = { };
           "Mod+Shift+Print".screenshot = { };
 
+          "Alt+F2" = { spawn = [ "${pkgs.rofi}/bin/rofi" "-show" "run" ]; };
           "XF86LaunchA".toggle-overview = { };
           "F11".fullscreen-window = { };
         };
