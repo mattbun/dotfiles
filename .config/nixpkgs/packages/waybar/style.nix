@@ -35,6 +35,10 @@ in
         background: #${colorScheme.palette.base02};
     }
 
+    #workspaces button label {
+        padding: 0 0.25em;
+    }
+
     #workspaces button:hover {
         box-shadow: inherit;
         text-shadow: inherit;
